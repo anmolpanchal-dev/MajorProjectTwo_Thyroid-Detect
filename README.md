@@ -49,48 +49,6 @@ The application features a robust **Feature-Mapping Engine** that automatically 
 
 ---
 
-## 🗂️ Project Structure
-ThyroidDetect/
-│
-├── app.py                  ← Flask backend (Logic, Mapping & Prediction)
-├── thyroid_model.pkl       ← Saved ML model (RandomForest/XGBoost)
-├── requirements.txt        ← Python dependencies
-├── README.md               ← This file
-│└── templates/
-├── login.html          ← User authentication page
-├── dashboard.html      ← Diagnostic form & result visualization
-├── history.html        ← Historical patient records
-└── about.html          ← Technical details & developer profile
----
-
-## ⚙️ Prediction Pipeline
-
-The application processes user input through a specialized transformation layer:
-
-User Input (Form)
-│
-▼
-Capture Raw Data     → Extracts values from Flask request.form
-│
-▼
-Normalization        → Converts keys to lowercase and replaces underscores
-│
-▼
-Value Mapping        → Converts "Male/Female" to 1/0 and strings to floats
-│
-▼
-Default Handling     → Fixes "Missing Value" errors by defaulting unchecked boxes to 0
-│
-▼
-DataFrame Building   → Reconstructs the exact column order required by the model
-│
-▼
-Model Prediction     → model.predict() + model.predict_proba()
-│
-▼
-Final: Positive / Negative + Confidence %
----
-
 ## 📊 Dataset & Features
 
 The model is trained on the UCI Thyroid Disease Dataset, focusing on the following key features:
