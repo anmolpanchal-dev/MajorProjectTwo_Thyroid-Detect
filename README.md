@@ -50,14 +50,45 @@ The application features a robust **Feature-Mapping Engine** that automatically 
 ---
 
 ## 🗂️ Project Structure
-ThyroidDetect/│├── app.py                  ← Flask backend (Logic, Mapping & Prediction)├── thyroid_model.pkl       ← Saved ML model (RandomForest/XGBoost)├── requirements.txt        ← Python dependencies├── README.md               ← This file│└── templates/├── login.html          ← User authentication page├── dashboard.html      ← Diagnostic form & result visualization├── history.html        ← Historical patient records└── about.html          ← Technical details & developer profile
+ThyroidDetect/
+│
+├── app.py                  ← Flask backend (Logic, Mapping & Prediction)
+├── thyroid_model.pkl       ← Saved ML model (RandomForest/XGBoost)
+├── requirements.txt        ← Python dependencies
+├── README.md               ← This file
+│└── templates/
+├── login.html          ← User authentication page
+├── dashboard.html      ← Diagnostic form & result visualization
+├── history.html        ← Historical patient records
+└── about.html          ← Technical details & developer profile
 ---
 
 ## ⚙️ Prediction Pipeline
 
 The application processes user input through a specialized transformation layer:
 
-User Input (Form)│▼Capture Raw Data     → Extracts values from Flask request.form│▼Normalization        → Converts keys to lowercase and replaces underscores│▼Value Mapping        → Converts "Male/Female" to 1/0 and strings to floats│▼Default Handling     → Fixes "Missing Value" errors by defaulting unchecked boxes to 0│▼DataFrame Building   → Reconstructs the exact column order required by the model│▼Model Prediction     → model.predict() + model.predict_proba()│▼Final: Positive / Negative + Confidence %
+User Input (Form)
+│
+▼
+Capture Raw Data     → Extracts values from Flask request.form
+│
+▼
+Normalization        → Converts keys to lowercase and replaces underscores
+│
+▼
+Value Mapping        → Converts "Male/Female" to 1/0 and strings to floats
+│
+▼
+Default Handling     → Fixes "Missing Value" errors by defaulting unchecked boxes to 0
+│
+▼
+DataFrame Building   → Reconstructs the exact column order required by the model
+│
+▼
+Model Prediction     → model.predict() + model.predict_proba()
+│
+▼
+Final: Positive / Negative + Confidence %
 ---
 
 ## 📊 Dataset & Features
@@ -72,14 +103,4 @@ The model is trained on the UCI Thyroid Disease Dataset, focusing on the followi
 | **Lab Results** | **TSH**, **T3**, **TT4**, **T4U**, **FTI** |
 
 ---
-
-## 🚀 How to Run
-
-### Step 1 — Environment Setup
-Clone the project and ensure you have Python 3.8+ installed.
-
-### Step 2 — Install Dependencies
-```bash
-pip install flask scikit-learn pandas numpy
-Step 3 — Prepare the ModelEnsure your trained model is named thyroid_model.pkl and is placed in the root directory. The app auto-detects features using feature_names_in_.Step 4 — Run the AppBashpython app.py
-Step 5 — Access the PortalOpen your browser and navigate to: http://localhost:5000🐛 Common Errors & FixesErrorCauseFixMissing value for: '...'Checkbox was not tickedUpdated form_to_df logic now defaults missing keys to 0.FileNotFoundErrorthyroid_model.pkl missingEnsure the model file is in the same folder as app.py.ValueErrorNon-numeric data in lab fieldsEnsure lab values (TSH, T3) are entered as decimals.🛠️ Tech StackBackend: Python, Flask, Scikit-learn, PandasFrontend: HTML5, CSS3, JavaScript, Jinja2Data: UCI Thyroid Disease Dataset📝 LicenseThis project was developed as a Data Science course project by Anmol Panchal.It is intended for educational purposes and should not be used as a primary medical diagnostic tool.<div align="center">Made with ❤️ by <strong>Anmol Panchal</strong> · B.Tech CSE, 2nd Year · Data Science</div>
+Made with ❤️ by <strong>Anmol Panchal</strong> · B.Tech CSE, 2nd Year · Data Science</div>
