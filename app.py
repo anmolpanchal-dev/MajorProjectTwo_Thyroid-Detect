@@ -78,17 +78,14 @@ def _norm(s):
 FEAT_MAP = {_norm(f): f for f in FEATURES}
 
 def form_to_df(form):
-    """
-    Convert Flask request.form to a one-row DataFrame with columns that
-    exactly match model.feature_names_in_. Works regardless of spacing.
-    """
     row = {}
     for norm_key, col_name in FEAT_MAP.items():
         raw = form.get(norm_key, '').strip()
         if raw == '':
-            raise ValueError(f"Missing value for: '{col_name}'")
+            row[col_name] = 0  # default to 0 instead of raising
+            continue
         try:
-            row[col_name] = int(float(raw))      # "1", "0", "1.0" → int
+            row[col_name] = int(float(raw))
         except ValueError:
             if raw.upper() in ('M', 'MALE'):
                 row[col_name] = 1
@@ -98,7 +95,6 @@ def form_to_df(form):
                 raise ValueError(f"Unrecognised value '{raw}' for '{col_name}'")
 
     return pd.DataFrame([row], columns=FEATURES)
-
 # ══════════════════════════════════════════════════════════════════════════════
 # IN-MEMORY HISTORY
 # ══════════════════════════════════════════════════════════════════════════════
